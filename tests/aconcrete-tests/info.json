@@ -1,0 +1,8 @@
+{
+  "name": "aconcrete-tests",
+  "version": "0.0.1",
+  "title": "Advanced Concrete tests",
+  "author": "Gergith",
+  "factorio_version": "2.1",
+  "dependencies": ["base", "advanced-concrete", "? space-age", "? Powered_Concrete", "? concrete-roboport"]
+}

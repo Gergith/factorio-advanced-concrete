@@ -1,0 +1,10 @@
+{
+  "name": "advanced-concrete",
+  "version": "0.1.0",
+  "title": "Advanced Concrete",
+  "author": "Gergith",
+  "homepage": "https://github.com/Gergith/factorio-advanced-concrete",
+  "description": "Endgame concrete with power and robot coverage built into the floor. Early test build.",
+  "factorio_version": "2.1",
+  "dependencies": ["base >= 2.1.0", "? space-age", "? Powered_Concrete", "? concrete-roboport"]
+}
