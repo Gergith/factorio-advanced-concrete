@@ -1,40 +1,33 @@
 local shared = require("shared")
 
--- Placeholder art: refined concrete, tinted by module.
-local function mixed_tint(list)
-  local tint = {0.75, 0.75, 0.8}
-  if #list > 0 then
-    tint = {0, 0, 0}
-    for _, module in pairs(list) do
-      for c = 1, 3 do tint[c] = tint[c] + module.tint[c] / #list end
-    end
-  end
-  return tint
-end
+-- Average color of each floor, for the map.
+local map_colors = {
+  ["aconcrete"] = {112, 109, 103},
+  ["aconcrete-powergrid"] = {109, 97, 86},
+  ["aconcrete-robonet"] = {113, 111, 104},
+  ["aconcrete-powergrid-robonet"] = {110, 99, 88},
+}
 
 for index, definition in ipairs(shared.tiles) do
   local name = definition.name
-  local tint = mixed_tint(definition.list)
 
   local tile = table.deepcopy(data.raw.tile["refined-concrete"])
   tile.name = name
   tile.localised_name = {"item-name." .. name}
   tile.order = "a[artificial]-z[aconcrete]-" .. index
   tile.minable.result = name
-  tile.tint = tint
-  tile.map_color = {tint[1] * 0.4, tint[2] * 0.4, tint[3] * 0.4}
+  tile.map_color = map_colors[name]
+  tile.variants.material_background = {
+    picture = "__advanced-concrete__/graphics/terrain/" .. name .. ".png",
+    count = 1,
+    scale = 0.5,
+  }
   tile.frozen_variant = nil
-
-  local icons = {{icon = "__base__/graphics/icons/refined-concrete.png", tint = tint}}
-  for i, module in ipairs(definition.list) do
-    icons[#icons + 1] = {icon = module.icon, scale = 0.25, shift = {i * 14 - 21, 8}}
-  end
 
   local item = table.deepcopy(data.raw.item["refined-concrete"])
   item.name = name
   item.localised_description = {"item-description." .. name}
-  item.icon = nil
-  item.icons = icons
+  item.icon = "__advanced-concrete__/graphics/icons/" .. name .. ".png"
   item.order = "b[concrete]-z[aconcrete]-" .. index
   item.place_as_tile.result = name
 
